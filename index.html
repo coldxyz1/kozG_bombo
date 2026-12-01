@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102a43">
-    <meta name="description" content="18 kérdéses közgazdaságtan gyakorló kvíz az alapfogalmak átismétléséhez.">
+    <meta name="description" content="Közgazdaságtan kérdésbank gyakorláshoz: töltsd ki a kérdéseket egyesével vagy egy teljes feladatsorként.">
     <title>Közgazdaságtan gyakorló kvíz</title>
     <link rel="stylesheet" href="styles.css">
     <script src="questions.js" defer></script>
@@ -23,15 +23,21 @@
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow"><span aria-hidden="true"></span> Gyakorló feladatsor</p>
         <h1 id="page-title">Értsd meg a <span>gazdaságot.</span></h1>
-        <p class="intro-copy">Tizennyolc kérdés a közgazdaságtan alapjaiból. Válaszolj, nézd meg a visszajelzést, és haladj tovább a saját tempódban.</p>
+        <p class="intro-copy">Válaszolj a közgazdaságtan kérdéseire egyesével, vagy töltsd ki az egész feladatsort egyetlen oldalon.</p>
         <div class="quiz-facts" aria-label="A feladatsor jellemzői">
-          <span><strong>18</strong> kérdés</span>
-          <span><strong>~8</strong> perc</span>
+          <span><strong id="question-total"></strong> kérdés</span>
+          <span><strong>2</strong> kitöltési mód</span>
           <span><strong>Azonnali</strong> visszajelzés</span>
         </div>
       </section>
 
       <section class="quiz-card" aria-label="Kvíz">
+        <div class="mode-switch" role="group" aria-label="Kitöltési mód">
+          <button id="single-mode-button" class="mode-button" type="button" aria-pressed="true">Egyesével</button>
+          <button id="all-mode-button" class="mode-button" type="button" aria-pressed="false">Összes kérdés egy oldalon</button>
+        </div>
+        <p class="mode-note">A kitöltési mód váltása új feladatsort indít.</p>
+
         <div id="quiz-panel">
           <div class="quiz-meta">
             <p id="question-count" class="question-count"></p>
@@ -43,7 +49,7 @@
             role="progressbar"
             aria-label="Haladás a feladatsorban"
             aria-valuemin="0"
-            aria-valuemax="18"
+            aria-valuemax="0"
             aria-valuenow="0"
           >
             <span id="progress-fill"></span>
@@ -62,10 +68,24 @@
           </form>
         </div>
 
+        <section id="all-quiz-panel" class="all-quiz-panel" aria-labelledby="all-mode-title" hidden>
+          <div class="all-quiz-heading">
+            <h2 id="all-mode-title" tabindex="-1">Töltsd ki a feladatsort</h2>
+            <p>Minden kérdés megjelenik ezen az oldalon. Add meg a válaszokat, majd kérd az eredményt.</p>
+          </div>
+          <form id="all-question-form">
+            <div id="all-questions" class="all-questions"></div>
+            <div class="all-submit-row">
+              <p id="all-status" class="all-status" role="status" aria-live="polite"></p>
+              <button id="all-submit-button" class="button button-primary" type="submit" disabled>Eredmény megtekintése</button>
+            </div>
+          </form>
+        </section>
+
         <section id="results" class="results" aria-labelledby="results-title" hidden>
           <p class="eyebrow"><span aria-hidden="true"></span> Feladatsor befejezve</p>
           <h2 id="results-title" tabindex="-1">Szép munka!</h2>
-          <p class="result-score"><strong id="score"></strong><span>pont a 18-ból</span></p>
+          <p class="result-score"><strong id="score"></strong><span>pont a <span id="score-total"></span>-ból</span></p>
           <p id="result-message" class="result-message"></p>
           <p class="result-joke">Ha Sörös írta a feladatsort, ő megbukott rajta, mindenki más pedig átment.</p>
           <h3>Válaszok áttekintése</h3>

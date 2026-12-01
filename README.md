@@ -1,6 +1,8 @@
 # Közgazdaságtan gyakorló kvíz
 
-Magyar nyelvű, 18 kérdéses gyakorló feladatsor a közgazdaságtan alapfogalmainak ismétléséhez. Statikus HTML-, CSS- és JavaScript-fájlokból áll, ezért külön buildlépés nélkül fut.
+Magyar nyelvű közgazdaságtan-kérdésbank, két kitöltési móddal: a kérdések megválaszolhatók egyesével, azonnali visszajelzéssel, vagy egyetlen hosszú feladatsorként. A végén pontszámot, helyes válaszokat és rövid magyarázatokat kapsz. A kérdések a megadott tananyagok alapján készültek.
+
+A weboldal statikus HTML-, CSS- és JavaScript-fájlokból áll, külön buildlépés nélkül fut.
 
 ## Helyi használat
 
