@@ -214,6 +214,7 @@ legend {
 .result-score { margin: 0; display: flex; align-items: baseline; gap: 9px; color: var(--muted); }
 .result-score strong { color: var(--green); font-size: 2.8rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .result-message { margin: 11px 0 25px; color: #516371; line-height: 1.6; }
+.result-joke { margin: -11px 0 25px; color: var(--green-dark); font-size: .9rem; font-weight: 650; line-height: 1.55; }
 .results h3 { margin: 0 0 13px; color: var(--navy); font-size: 1rem; }
 
 .answer-review { margin: 0; padding-left: 25px; display: grid; gap: 12px; }
